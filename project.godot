@@ -17,6 +17,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameData="*uid://bl6kkasdee3qa"
+Events="*uid://bcnmkljnb3r8q"
+IslandState="*uid://ppo35qvdmsow"
 
 [display]
 
