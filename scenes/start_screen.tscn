@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://docer7w6teh0r"]
+
+[ext_resource type="Script" uid="uid://ctwqtec4hpnhn" path="res://scripts/start_screen.gd" id="1_tx5wa"]
+
+[node name="StartScreen" type="Control" unique_id=2131427023]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tx5wa")
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="ColorRect" parent="." unique_id=742727552]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07058824, 0.20392157, 0.34509805, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Center" type="CenterContainer" parent="." unique_id=165370450]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Box" type="VBoxContainer" parent="Center" unique_id=1544063417]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Center/Box" unique_id=1160877252]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Island Bois - A \"Lord of the Flies\" Idle Simulator"
+horizontal_alignment = 1
+
+[node name="SizeLabel" type="Label" parent="Center/Box" unique_id=1866716658]
+layout_mode = 2
+text = "Island Size"
+
+[node name="SizeSlider" type="HSlider" parent="Center/Box" unique_id=1242313180]
+layout_mode = 2
+min_value = 1.0
+max_value = 10.0
+value = 5.0
+
+[node name="KidsLabel" type="Label" parent="Center/Box" unique_id=1959923229]
+layout_mode = 2
+text = "Number of Kids"
+
+[node name="KidsSlider" type="HSlider" parent="Center/Box" unique_id=274216746]
+layout_mode = 2
+min_value = 7.0
+max_value = 60.0
+value = 24.0
+
+[node name="SeedEdit" type="LineEdit" parent="Center/Box" unique_id=1764127542]
+layout_mode = 2
+placeholder_text = "Seed (blank = random)"
+
+[node name="PreviewLabel" type="Label" parent="Center/Box" unique_id=110042140]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+text = "Preview"
+autowrap_mode = 3
+
+[node name="StartButton" type="Button" parent="Center/Box" unique_id=292768398]
+layout_mode = 2
+text = "Start"
