@@ -19,7 +19,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.07058824, 0.20392157, 0.34509805, 1)
+color = Color(0.007843138, 0.56078434, 0.627451, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Center" type="CenterContainer" parent="." unique_id=165370450]

@@ -27,7 +27,7 @@ func _refresh() -> void:
 	SimSettings.island_size = int(size_slider.value)
 	SimSettings.kid_count = int(kids_slider.value)
 	
-	size_label.text = "Island size: %d (%d * %d tiles)" % [SimSettings.island_size, SimSettings.map_width(), SimSettings.map_height()]
+	size_label.text = "Island size: %d (%d x %d tiles)" % [SimSettings.island_size, SimSettings.map_width(), SimSettings.map_height()]
 	kids_label.text = "Number of kids: %d" % SimSettings.kid_count
 	
 	var plan := SimSettings.cast_plan(SimSettings.kid_count)

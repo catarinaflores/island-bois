@@ -1,5 +1,5 @@
-extends Resource
 class_name CharacterData
+extends Resource
 
 # String variables
 @export var id: String = ""

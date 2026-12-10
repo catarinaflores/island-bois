@@ -29,13 +29,28 @@ func _ready() -> void:
 	#print(SimSettings.cast_plan(24))
 	
 	# fifth test
-	for n in [7, 20, 24, 60]:
-		prints(n, SimSettings.build_cast(n).size())
+	#for n in [7, 20, 24, 60]:
+		#prints(n, SimSettings.build_cast(n).size())
 	
-	var cast := SimSettings.build_cast(24)
+	#var cast := SimSettings.build_cast(24)
 	
-	for entry in cast:
-		prints(entry["data"].id, entry["name"])
+	#for entry in cast:
+		#prints(entry["data"].id, entry["name"])
+	
+	# sixth test
+	var island := Island.new()
+	island.width = 10
+	island.height = 10
+	
+	prints(island.tile_to_world(Vector2i(0, 0)), island.tile_to_world(Vector2i(2, 3)))
+	prints(island.world_to_tile(Vector2(20, 28)), island.world_to_tile(Vector2(-50, 500)))
+	
+	island.terrain.resize(100)
+	island.terrain[5] = 3
+	
+	prints(island.is_walkable(Vector2i(5, 0)), island.is_walkable(Vector2i(0, 0)), island.is_walkable(Vector2i(-1, 0)), island.is_walkable(Vector2i(10, 0)))
+	
+	island.free()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
