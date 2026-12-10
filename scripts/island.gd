@@ -27,7 +27,7 @@ const LANDMARKS: Dictionary = {
 	"castle_rock": Vector2(0.11, 0.65)
 }
 
-var tile_px := 8
+var tile_px := 8 # each tile is 8 x 8 pixels on screen
 var width := 0
 var height := 0
 var terrain := PackedByteArray() # one terrain code per tile
@@ -37,9 +37,12 @@ var ocean_rect := Rect2()
 var astar: AStarGrid2D
 
 func tile_to_world(t: Vector2i) -> Vector2:
+	# where, in pixels, is the middle of this tile - finds the center pixel of a tile
 	return((Vector2(t) + Vector2(0.5, 0.5)) * tile_px)
 
 func world_to_tile(p: Vector2) -> Vector2i:
+	# "p" for "point"
+	# what terrain is this kid standing on - convert pixel position to tile
 	return(
 		Vector2i(
 			clampi(int(p.x / tile_px), 0, width -1),
@@ -48,6 +51,7 @@ func world_to_tile(p: Vector2) -> Vector2i:
 	)
 
 func is_walkable(t: Vector2i) -> bool:
+	# "t" for "tile"
 	if (t.x < 0) or (t.y < 0) or (t.x >= width) or (t.y >= height):
 		return(false)
 	
