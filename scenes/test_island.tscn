@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b5krdo7lxvevv"]
+
+[ext_resource type="Script" uid="uid://dt1l04vf36s6g" path="res://scripts/test_island.gd" id="1_mh4js"]
+[ext_resource type="Script" uid="uid://bo6pup6fah703" path="res://scripts/island.gd" id="1_nrg8p"]
+
+[node name="TestIsland" type="Node2D" unique_id=795168625]
+script = ExtResource("1_mh4js")
+
+[node name="Island" type="Node2D" parent="." unique_id=1980963507]
+script = ExtResource("1_nrg8p")
+noise_r = 0.6
+metadata/_custom_type_script = "uid://bo6pup6fah703"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1585638470]
+position = Vector2(640, 768)
+zoom = Vector2(0.4, 0.4)

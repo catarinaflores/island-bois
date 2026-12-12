@@ -1,6 +1,8 @@
 class_name Island
 extends Node2D
 
+@export var noise_r := 0.5
+
 const DEEP := 0
 const SHALLOW := 1
 const SAND := 2
@@ -57,11 +59,105 @@ func is_walkable(t: Vector2i) -> bool:
 	
 	return(terrain[t.y * width + t.x] >= SAND)
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+func _draw() -> void:
+	draw_rect(ocean_rect, COLORS[DEEP])
 
+func generate(w: int, h: int, seed_value: int) -> void:
+	width = w
+	height = h
+	
+	var world_w := float(w * tile_px)
+	var world_h := float(h * tile_px)
+	
+	var margin := 0.35 * world_w
+	
+	ocean_rect = Rect2(- margin, - margin, world_w + 2.0 * margin, world_h + 2.0 * margin)
+	queue_redraw()
+	
+	var noise := FastNoiseLite.new()
+	noise.seed = seed_value
+	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	noise.frequency = 1.0
+	noise.fractal_octaves = 3
+	
+	terrain.resize(w * h)
+	
+	var img := Image.create_empty(w, h, false, Image.FORMAT_RGB8)
+	var mountain := Vector2(LANDMARKS["mountain"])
+	
+	jungle_tiles = 0
+	
+	for y in h:
+		for x in w:
+			# tile's position as a fraction of the map
+			var fx := float(x) / float(w)
+			var fy := float(y) / float(h)
+			
+			var n := noise.get_noise_2d(fx * 4.0, fy * 5.0)
+			# edge distance from the main island's center
+			var d := sqrt(pow((fx - 0.52) / 0.30, 2.0) + pow((fy - 0.52) / 0.44, 2.0))
+			var v := 1.0 - d + n * 0.35
+			
+			# for Castle Rock
+			var dc := sqrt(pow((fx - 0.11) / 0.09, 2.0) + pow((fy -0.65) / 0.07, 2.0))
+			var vc := 1.0 - dc + n * 0.3
+			
+			var dy := absf(float(y) - 0.655 * float(h))
+			
+			var in_bridge := true if (fx > 0.17) and (fx < 0.28) and (dy <= 1.5) else false
+			var near_bridge := true if (fx > 0.17) and (fx < 0.28) and (dy <= 3.5) else false
+			
+			# distance in tiles from the mountain
+			var md := Vector2((fx - mountain.x) * w, (fy - mountain.y) * h).length()
+			
+			var t := DEEP
+			if (vc > 0.1):
+				t = ROCK
+			elif (v > 0.12):
+				if (v < 0.22):
+					t = SAND
+				else:
+					t = JUNGLE
+				if (md < 0.07 * w * (1.0 + n * noise_r)):
+					t = ROCK
+			elif (in_bridge == true):
+				t = SAND
+			elif (v  > -0.04) or (vc  > -0.1) or (near_bridge == true):
+				t = SHALLOW
+			
+			if (t == JUNGLE):
+				jungle_tiles += 1
+			
+			terrain[y * w + x] = t
+			img.set_pixel(x, y, COLORS[t])
+	
+	var spr := Sprite2D.new()
+	spr.texture = ImageTexture.create_from_image(img)
+	spr.centered = false
+	spr.scale = Vector2(tile_px, tile_px)
+	spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	
+	add_child(spr)
+	move_child(spr, 0)
+	
+	_place_landmarks()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _snap(t: Vector2i) -> Vector2i:
+	for r in range(0, 39 + 1):
+		for dx in range(-r, r + 1):
+			for dy in range(-r, r + 1):
+				if (maxi(absi(dx), absi(dy)) != r):
+					continue
+				if (is_walkable(t + Vector2i(dx, dy)) == true):
+					return(t + Vector2i(dx, dy))
+	return(t)
+
+func _place_landmarks() -> void:
+	for k in LANDMARKS:
+		var f := Vector2(LANDMARKS[k])
+		var t := Vector2i(int(f.x * width), int(f.y * height))
+		var snapped_tile = _snap(t)
+		landmarks[k] = tile_to_world(snapped_tile)
+
+func landmark_world(key: String) -> Vector2:
+	return(Vector2(landmarks[key]))
